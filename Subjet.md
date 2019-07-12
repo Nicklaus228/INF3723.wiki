@@ -1,33 +1,20 @@
-**INF3723-Systèmes d'exploitation**
+                                   **INF3723-Systèmes d'exploitation**
 
 
-But de ce devoir est de vous faire pratiquer la programmation de threads, comme discuté 
-dans les sessions Travaux Dirigés. SVP dirigez les questions concernant les détails 
-d’implémentation et soumission au chargé des TD, M. Muktar Bappa. Il est important que 
-les programmes aient des sorties uniformes pour permettre de contrôler aisément leur fonctionnement. 
-Malheureusement, les programmes non-conformes devront être considérés comme non-fonctionnels.
+But de ce devoir est de vous faire pratiquer la programmation de threads, comme discuté dans les sessions Travaux Dirigés. SVP dirigez les questions concernant les détails d’implémentation et soumission au chargé des TD, M. Muktar Bappa. Il est important que les programmes aient des sorties uniformes pour permettre de contrôler aisément leur fonctionnement. Malheureusement, les programmes non-conformes devront être considérés comme non-fonctionnels.
 
-Exercice threads : cas baigneur
-Un baigneur qui se rend périodiquement à la piscine doit tenir compte de la disponibilité 
-des ressources et des activités des autres baigneurs et se synchroniser par rapport à eux. 
-Il doit attendre dans une file pour un panier où mettre ses vêtements ; 
-puis il doit patienter pour occuper une cabine (respectivement pour se déshabiller et se rhabiller) avant et après 
-son bain, Il rendra le panier à la sortie de la piscine.
+_**Exercice threads : cas baigneur**_
+
+Un baigneur qui se rend périodiquement à la piscine doit tenir compte de la disponibilité des ressources et des activités des autres baigneurs et se synchroniser par rapport à eux. Il doit attendre dans une file pour un panier où mettre ses vêtements ; puis il doit patienter pour occuper une cabine (respectivement pour se déshabiller et se rhabiller) avant et après son bain, Il rendra le panier à la sortie de la piscine.
 Plus en détail, nous avons :
-•	6 baigneurs nommés de A à F qui continuent à arriver à la piscine
-•	 3 paniers
-•	 4 cabines 
-À son arrivée à la piscine, un baigneur doit obtenir un panier qu’il gardera jusqu’à sa sortie de la piscine. 
-Après avoir obtenu un panier, le baigneur doit obtenir une cabine pour se changer, il restera dans la cabine M unités de temps. 
-Puis il en sort (la cabine pourra donc être affectée à un autre baigneur), il va se baigner pour N unités de temps, 
-il prend une autre cabine, il y reste pour O unités de temps, il sort enfin de la piscine et rend son panier. 
-Il reste tranquille pour P unités de temps et puis il retourne à la piscine. Ci-après, la visualisation graphique des résultats. 
-Les unités de temps sont obtenues par un générateur de nombres aléatoires entre 0 et N-1 millisecondes 
-(N est un entier, vous pouvez considérer 999). 
+* 6 baigneurs nommés de A à F qui continuent à arriver à la piscine
+* 3 paniers
+* 4 cabines 
+
+À son arrivée à la piscine, un baigneur doit obtenir un panier qu’il gardera jusqu’à sa sortie de la piscine. Après avoir obtenu un panier, le baigneur doit obtenir une cabine pour se changer, il restera dans la cabine M unités de temps. Puis il en sort (la cabine pourra donc être affectée à un autre baigneur), il va se baigner pour N unités de temps, il prend une autre cabine, il y reste pour O unités de temps, il sort enfin de la piscine et rend son panier. Il reste tranquille pour P unités de temps et puis il retourne à la piscine. Ci-après, la visualisation graphique des résultats. Les unités de temps sont obtenues par un générateur de nombres aléatoires entre 0 et N-1 millisecondes (N est un entier, vous pouvez considérer 999). 
 Ci-dessous la classe permettant de générer des nombres aléatoires compris entre 0 et N-1 :
 
 public class Utile {
-	// génère un nombre entre 0 et N-1 inclus
 	public static int aleat (int N) {
 		return (int) ((Math.random()*997) % N);
 	}
@@ -53,15 +40,12 @@ public class Utile {
 
 } //Utile
 
-Travail à faire : 
 
-Réaliser le programme java implémentant le cas du baigneur tout en mettant en œuvre la synchronisation. 
-L’exécution du programme devra montrer que l’utilisation des ressources est comme décrite ci-dessus et évidemment 
-elle ne devra pas bloquer.
+**Travail à faire :** 
 
-Vous devez utiliser deux sémaphores pour initialiser le nombre de paniers et de cabines. Vous devez séparer la simulation de l’affichage. 
-De ce fait, chaque thread baigneur doit écrire son numéro et son état dans un tube commun à tous les baigneurs. 
-Le thread d’affichage se chargera de présenter les résultats. 
+Réaliser le programme java implémentant le cas du baigneur tout en mettant en œuvre la synchronisation. L’exécution du programme devra montrer que l’utilisation des ressources est comme décrite ci-dessus et évidemment elle ne devra pas bloquer.
+
+Vous devez utiliser deux sémaphores pour initialiser le nombre de paniers et de cabines. Vous devez séparer la simulation de l’affichage. De ce fait, chaque thread baigneur doit écrire son numéro et son état dans un tube commun à tous les baigneurs. Le thread d’affichage se chargera de présenter les résultats. 
 Ci-après, la visualisation graphique des résultats. 
 
 
@@ -99,5 +83,4 @@ NB : Le plagiat des codes sources ne sera pas toléré. Chaque code source doit 
 
 DOCUMENTATION. La documentation est une partie importante de votre programme. Les normes pour la documentation seront celles que vous avez appris dans vos cours de 1ère année. Prochainement j’afficherai un document contenant des précisions à ce sujet.
  Pour l’instant, vous pouvez commencer la programmation.
-
 
